@@ -96,8 +96,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 /** Index recent LaunchCreated events from the Ammora factory and enrich them. */
 export async function fetchLaunches(limit = 24): Promise<LaunchInfo[]> {
   const head = await publicClient.getBlockNumber()
-  const windowBlocks = 400_000n
-  const chunk = 50_000n
+  const windowBlocks = 100_000n
+  const chunk = 10_000n // GIWA public RPC caps eth_getLogs at 10k blocks
   const found: Omit<LaunchInfo, 'name' | 'symbol' | 'decimals' | 'state' | 'progressBps'>[] = []
   for (let to = head; to > head - windowBlocks && found.length < limit * 2; to -= chunk) {
     const from = to - chunk + 1n > head - windowBlocks ? to - chunk + 1n : head - windowBlocks
