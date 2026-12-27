@@ -30,7 +30,7 @@ export const OPERATOR = '0x8bffc0534cEA20197Ce2700Bb6A45c941A164768' as Address
  * Set after on-chain registration; null means the app registers a fresh
  * Config together with the launch in one transaction.
  */
-export const STARPAD_CONFIG_ID: bigint | null = null
+export const STARPAD_CONFIG_ID: bigint | null = 226n
 
 export const publicClient = createPublicClient({
   chain: giwaSepolia,
